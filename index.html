@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mie Ayam Tugu Lilin — Pesan</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Righteous&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    body { font-family: 'Nunito', sans-serif; background: #fff8f2; }
+    .navbar { background: #c8440a !important; }
+    .navbar-brand { font-family: 'Righteous', cursive; font-size: 1.4rem; color: #fff !important; }
+    .nav-link { color: rgba(255,255,255,0.85) !important; font-weight: 600; }
+    .nav-link:hover, .nav-link.active { color: #ffc845 !important; }
+    .hero { background: linear-gradient(135deg, #c8440a, #e85d1a); color: white; padding: 60px 0 50px; text-align: center; }
+    .hero .bowl { font-size: 72px; animation: bounce 2.4s ease-in-out infinite; display: inline-block; }
+    @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+    .hero h1 { font-family: 'Righteous', cursive; font-size: 2.5rem; }
+    .order-card { border: none; border-radius: 16px; box-shadow: 0 4px 24px rgba(200,68,10,0.10); }
+    .section-label { font-family: 'Righteous', cursive; font-size: 0.82rem; letter-spacing: 2px; text-transform: uppercase; color: #c8440a; border-bottom: 2px dashed #f0dfc0; padding-bottom: 8px; margin-bottom: 18px; }
+    .form-check-input:checked { background-color: #c8440a; border-color: #c8440a; }
+    .form-check-input:focus { box-shadow: 0 0 0 3px rgba(200,68,10,0.20); }
+    .topping-card { border: 1.5px solid #f0dfc0; border-radius: 10px; padding: 10px 14px; background: #fdf6ec; transition: border-color 0.2s, background 0.2s; cursor: pointer; }
+    .topping-card:hover { border-color: #c8440a; background: #fff3e6; }
+    .topping-card:has(input:checked) { border-color: #c8440a; background: #fff3e6; }
+    .pedas-card { border: 1.5px solid #f0dfc0; border-radius: 10px; padding: 10px 14px; background: #fdf6ec; transition: border-color 0.2s, background 0.2s; cursor: pointer; text-align: center; }
+    .pedas-card:hover { border-color: #c8440a; background: #fff3e6; }
+    .pedas-card:has(input:checked) { border-color: #c8440a; background: #fff3e6; }
+    .summary-box { background: linear-gradient(135deg, #fff8f0, #fff3e6); border: 1.5px solid #f0dfc0; border-radius: 12px; }
+    .summary-total { color: #c8440a; font-size: 1.1rem; }
+    .btn-order { background: linear-gradient(135deg, #c8440a, #e85d1a); color: white; font-family: 'Righteous', cursive; font-size: 1rem; letter-spacing: 1.5px; border: none; border-radius: 12px; padding: 13px; box-shadow: 0 4px 16px rgba(200,68,10,0.30); transition: transform 0.15s, box-shadow 0.2s; }
+    .btn-order:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(200,68,10,0.35); color: white; }
+    footer { background: #2b1a0e; color: #a07850; }
+    footer a { color: #f5a623; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">🍜 Mie Ayam Tugu Lilin</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="index.html">🏠 Beranda</a></li>
+        <li class="nav-item"><a class="nav-link" href="menu.html">📋 Menu</a></li>
+        <li class="nav-item"><a class="nav-link" href="pesanan.html">🧾 Pesanan Saya</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://www.instagram.com/a.fazanaufan/" target="_blank">📸 Instagram</a></li>
+        <li class="nav-item"><a class="nav-link" href="https://wa.me/6281325301275" target="_blank">💬 WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="bowl">🍜</div>
+  <h1 class="mt-2">Mie Ayam Tugu Lilin</h1>
+  <p>Pesan sekarang — siap dalam 15 menit! Enak, kenyal, dan bikin nagih.</p>
+  <a href="menu.html" class="btn btn-warning fw-bold mt-2 px-4">Lihat Menu Lengkap →</a>
+</section>
+
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+      <div class="card order-card p-4">
+        <h4 class="fw-bold mb-4 text-center" style="color:#c8440a; font-family:'Righteous',cursive;">🛒 Form Pemesanan</h4>
+        <form id="orderForm" onsubmit="handleSubmit(event)">
+
+          <div class="section-label">Data Pemesan</div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Nama Pemesan</label>
+            <input type="text" class="form-control" id="inputNama" placeholder="Contoh: Budi Santoso" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Nomor WhatsApp</label>
+            <input type="tel" class="form-control" id="inputWa" placeholder="Contoh: 08123456789" required />
+          </div>
+          <div class="mb-4">
+            <label class="form-label fw-semibold">Jumlah Porsi</label>
+            <input type="number" class="form-control" id="inputPorsi" min="1" max="20" placeholder="Masukkan jumlah porsi" required />
+          </div>
+
+          <div class="section-label">Pilihan Menu</div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Varian Mie Ayam</label>
+            <select class="form-select" id="selectVarian" required>
+              <option value="" disabled selected>-- Pilih Varian --</option>
+              <option value="Mie Ayam Original"  data-price="12000">🍜 Mie Ayam Original — Rp 12.000</option>
+              <option value="Mie Ayam + Bakso"   data-price="16000">🥩 Mie Ayam + Bakso — Rp 16.000</option>
+              <option value="Mie Ayam + Ceker"   data-price="15000">🍗 Mie Ayam + Ceker — Rp 15.000</option>
+              <option value="Mie Ayam Komplit"   data-price="20000">🌟 Mie Ayam Komplit — Rp 20.000</option>
+              <option value="Mie Yamin Special"  data-price="18000">🍝 Mie Yamin Special — Rp 18.000</option>
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Tingkat Kepedasan</label>
+            <div class="row g-2">
+              <div class="col-6 col-md-3">
+                <label class="pedas-card d-block">
+                  <input type="radio" name="pedas" value="Tidak Pedas" class="form-check-input" required />
+                  <div class="mt-1">😊</div><div class="small fw-semibold">Tidak Pedas</div>
+                </label>
+              </div>
+              <div class="col-6 col-md-3">
+                <label class="pedas-card d-block">
+                  <input type="radio" name="pedas" value="Sedang" class="form-check-input" />
+                  <div class="mt-1">🌶️</div><div class="small fw-semibold">Sedang</div>
+                </label>
+              </div>
+              <div class="col-6 col-md-3">
+                <label class="pedas-card d-block">
+                  <input type="radio" name="pedas" value="Pedas" class="form-check-input" />
+                  <div class="mt-1">🌶️🌶️</div><div class="small fw-semibold">Pedas</div>
+                </label>
+              </div>
+              <div class="col-6 col-md-3">
+                <label class="pedas-card d-block">
+                  <input type="radio" name="pedas" value="Extra Pedas" class="form-check-input" />
+                  <div class="mt-1">🔥</div><div class="small fw-semibold">Extra Pedas</div>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label fw-semibold">Tambahan Topping <span class="text-muted fw-normal">(opsional)</span></label>
+            <div class="d-flex flex-column gap-2">
+              <label class="topping-card d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                  <input type="checkbox" class="form-check-input topping-cb" data-name="Telur Rebus" data-price="2000" />
+                  <div><div class="fw-semibold">🥚 Telur Rebus</div><div class="text-muted small">Telur rebus setengah matang</div></div>
+                </div>
+                <span class="fw-bold text-danger small">+Rp 2.000</span>
+              </label>
+              <label class="topping-card d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                  <input type="checkbox" class="form-check-input topping-cb" data-name="Pangsit Goreng" data-price="3000" />
+                  <div><div class="fw-semibold">🥟 Pangsit Goreng</div><div class="text-muted small">Renyah dan gurih</div></div>
+                </div>
+                <span class="fw-bold text-danger small">+Rp 3.000</span>
+              </label>
+              <label class="topping-card d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                  <input type="checkbox" class="form-check-input topping-cb" data-name="Jamur Kuping" data-price="2500" />
+                  <div><div class="fw-semibold">🍄 Jamur Kuping</div><div class="text-muted small">Segar dan kenyal</div></div>
+                </div>
+                <span class="fw-bold text-danger small">+Rp 2.500</span>
+              </label>
+              <label class="topping-card d-flex align-items-center justify-content-between">
+                <div class="d-flex align-items-center gap-2">
+                  <input type="checkbox" class="form-check-input topping-cb" data-name="Extra Ayam" data-price="5000" />
+                  <div><div class="fw-semibold">🍗 Extra Ayam</div><div class="text-muted small">Double porsi ayam cincang</div></div>
+                </div>
+                <span class="fw-bold text-danger small">+Rp 5.000</span>
+              </label>
+            </div>
+          </div>
+
+          <hr style="border-color:#f0dfc0;" />
+
+          <div class="summary-box p-3 mb-4">
+            <div class="d-flex justify-content-between text-muted small mb-1"><span>Menu dipilih</span><span id="sumMenu">—</span></div>
+            <div class="d-flex justify-content-between text-muted small mb-1"><span>Jumlah porsi</span><span id="sumPorsi">—</span></div>
+            <div class="d-flex justify-content-between text-muted small mb-2"><span>Topping</span><span id="sumTopping">—</span></div>
+            <hr class="my-2" style="border-color:#f0dfc0;" />
+            <div class="d-flex justify-content-between summary-total fw-bold"><span>Total Estimasi</span><span id="sumTotal">—</span></div>
+          </div>
+
+          <button type="submit" class="btn btn-order w-100">🛵 Pesan Sekarang!</button>
+
+          <a href="pesanan.html" class="btn btn-outline-secondary w-100 mt-2 fw-semibold">🧾 Lihat Pesanan Saya</a>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer class="py-4 mt-2">
+  <div class="container text-center">
+    <p class="mb-1">🍜 <strong style="color:#f5a623;">Mie Ayam Tugu Lilin</strong> — Jl. Joko Tingkir No.1, Dusun I, Pajang, Kec. Laweyan, Kota Surakarta</p>
+    <p class="small mb-2">
+      <a href="https://wa.me/6281234567890" target="_blank">💬 WhatsApp Kami</a> &nbsp;|&nbsp;
+      <a href="https://www.instagram.com" target="_blank">📸 Follow Instagram</a> &nbsp;|&nbsp;
+      <a href="https://www.google.com/maps" target="_blank">📍 Lihat di Google Maps</a>
+    </p>
+    <p class="small mb-0">
+      <a href="index.html">Beranda</a> &nbsp;|&nbsp;
+      <a href="menu.html">Menu</a> &nbsp;|&nbsp;
+      <a href="pesanan.html">Pesanan Saya</a>
+    </p>
+    <p class="small mt-2 mb-0" style="opacity:0.5;">© 2024 Mie Ayam Tugu Lilin. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  function fmt(n) { return 'Rp ' + n.toLocaleString('id-ID'); }
+
+  function updateSummary() {
+    const sel = document.getElementById('selectVarian');
+    const porsi = parseInt(document.getElementById('inputPorsi').value) || 0;
+    const basePrice = sel.value ? parseInt(sel.options[sel.selectedIndex].dataset.price) : 0;
+    const toppings = [...document.querySelectorAll('.topping-cb:checked')];
+    const toppingTotal = toppings.reduce((s, t) => s + parseInt(t.dataset.price), 0);
+    if (!sel.value || porsi <= 0) {
+      ['sumMenu','sumPorsi','sumTopping','sumTotal'].forEach(id => document.getElementById(id).textContent = '—');
+      return;
+    }
+    document.getElementById('sumMenu').textContent = sel.value;
+    document.getElementById('sumPorsi').textContent = porsi + ' porsi';
+    document.getElementById('sumTopping').textContent = toppingTotal > 0 ? fmt(toppingTotal) : 'Tidak ada';
+    document.getElementById('sumTotal').textContent = fmt((basePrice + toppingTotal) * porsi);
+  }
+
+  document.getElementById('selectVarian').addEventListener('change', updateSummary);
+  document.getElementById('inputPorsi').addEventListener('input', updateSummary);
+  document.querySelectorAll('.topping-cb').forEach(cb => cb.addEventListener('change', updateSummary));
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const sel = document.getElementById('selectVarian');
+    const porsi = parseInt(document.getElementById('inputPorsi').value);
+    const basePrice = parseInt(sel.options[sel.selectedIndex].dataset.price);
+    const toppings = [...document.querySelectorAll('.topping-cb:checked')];
+    const toppingTotal = toppings.reduce((s, t) => s + parseInt(t.dataset.price), 0);
+    const pedas = document.querySelector('input[name="pedas"]:checked').value;
+
+    const order = {
+      nama: document.getElementById('inputNama').value,
+      wa: document.getElementById('inputWa').value,
+      porsi, varian: sel.value, pedas,
+      toppings: toppings.map(t => t.dataset.name),
+      total: (basePrice + toppingTotal) * porsi,
+      waktu: new Date().toLocaleString('id-ID')
+    };
+
+    localStorage.setItem('pesananTerakhir', JSON.stringify(order));
+    window.location.href = 'pesanan.html';
+  }
+</script>
+</body>
+</html>
